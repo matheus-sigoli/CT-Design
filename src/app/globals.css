@@ -241,7 +241,11 @@ video {
   padding: 0 20px;
   font-size: 1rem;
 }
-@media (max-width: 900px) {
+.marca,
+.navegacao a {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
   .navegacao {
     display: none;
   }
