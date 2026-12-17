@@ -1,0 +1,14 @@
+{
+  "ct-monograma": {
+    "tinta": {
+      "label": "Cor do monograma",
+      "type": "color"
+    }
+  },
+  "ct-check": {
+    "fundo": {
+      "label": "Cor do disco",
+      "type": "color"
+    }
+  }
+}
