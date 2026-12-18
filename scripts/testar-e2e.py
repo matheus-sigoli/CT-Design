@@ -93,11 +93,16 @@ with sync_playwright() as p:
         h = pg.get_by_role("link", name=nome).first.get_attribute("href")
         checar(trecho in urllib.parse.unquote(h), f"'{nome}' leva a mensagem com '{trecho}'")
 
-    # Parceiros
+    # Principais clientes
     parc = pg.locator("#parceiros").inner_text()
-    checar("Barcelapa FC" in parc and "GG Cup 2026" in parc, "seção de parceiros com Barcelapa e GG Cup")
-    checar(pg.locator("#parceiros a[href='https://www.instagram.com/barcelapa/']").count() == 1, "link do Instagram do Barcelapa")
-    checar(pg.locator("#parceiros a[href='https://www.instagram.com/ggcup_2026/']").count() == 1, "link do Instagram da GG Cup")
+    for nome in ("Barcelapa FC", "CAAB FC", "Inferno Vermelho", "GG Cup 2026"):
+        checar(nome in parc, f"cliente {nome} na seção de parceiros")
+    for ig in ("barcelapa", "caab_fc", "inferno.vermelho", "ggcup_2026"):
+        checar(pg.locator(f"#parceiros a[href='https://www.instagram.com/{ig}/']").count() == 1, f"link do Instagram @{ig}")
+    checar(pg.locator("#parceiros .parceiro-artes img").count() == 9, "9 artes reais dos clientes")
+    pg.locator(".parceiros-escudo", has_text="Inferno Vermelho").click()
+    pg.wait_for_timeout(800)
+    checar(pg.evaluate("location.hash") == "#cliente-inferno-vermelho", "escudo leva ao painel do cliente")
 
     # FAQ
     d = pg.locator("details.duvida").nth(1)

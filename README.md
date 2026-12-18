@@ -21,7 +21,7 @@ Deploy: importe a pasta na Vercel (framework Next.js, sem variáveis obrigatóri
 | Preços, planos e o que cada um inclui | `src/data/catalogo.ts` |
 | WhatsApp, Instagram, nome | `src/data/site.ts` |
 | Artes da vitrine e vídeos | `src/data/vitrine.ts` + imagens em `public/vitrine/` |
-| Parceiros (Barcelapa FC, GG Cup) | `src/data/parceiros.ts` + artes em `public/parceiros/<id>/` |
+| Clientes (Barcelapa FC, CAAB FC, Inferno Vermelho, GG Cup) | `src/data/parceiros.ts` + artes em `public/parceiros/<id>/` |
 | Textos da página | `src/app/page.tsx` |
 | Política de privacidade e termos | `src/app/privacidade/page.tsx`, `src/app/termos/page.tsx` |
 | Cores e tipografia | `src/app/globals.css` (bloco Tokens) |
@@ -35,11 +35,12 @@ Medidas: **feed 1080×1350**, **story 1080×1920**, **vídeo 1080×1920**.
 2. Em `src/data/vitrine.ts`, troque `src`, `alt` e `legenda` de cada item.
 3. Vídeos: coloque o MP4 em `public/videos/` e preencha o campo `video` do item em `VIDEOS`.
 
-### Artes dos parceiros
-Coloque as artes feitas para o Barcelapa FC e a GG Cup em `public/parceiros/barcelapa/` e `public/parceiros/ggcup/` e liste em `artes` de cada parceiro em `src/data/parceiros.ts`, por exemplo:
+### Artes dos clientes
+Cada cliente tem uma pasta em `public/parceiros/` (`barcelapa`, `caab`, `inferno-vermelho`, `ggcup`) com `logo.webp` e as artes (`flyer-1.jpg`…, 1080 px de largura). Para adicionar uma arte, coloque o arquivo na pasta e liste em `artes` do cliente em `src/data/parceiros.ts`:
 ```ts
-artes: [{ src: "/parceiros/ggcup/final.jpg", alt: "Arte da final da GG Cup 2026", formato: "feed" }],
+artes: [feed("/parceiros/caab/flyer-1.jpg", "Arte de escalação do CAAB FC", 1350)],
 ```
+O CAAB ainda não tem artes: enquanto `artes` estiver vazio, o painel mostra o escudo.
 
 ## Segurança
 - **Nenhum dado pessoal é coletado**: o briefing do "Monte sua arte" só vira o texto do link `wa.me`, montado no navegador. Não há backend, banco ou API.

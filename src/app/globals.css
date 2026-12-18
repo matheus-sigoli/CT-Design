@@ -1592,53 +1592,86 @@ video {
   }
 }
 
-/* ============ Parceiros ============ */
+/* ============ Parceiros (principais clientes) ============ */
+.parceiros-escudos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 16px);
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.parceiros-escudo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  background: var(--grafite);
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 750;
+  font-stretch: 85%;
+  font-size: 1.125rem;
+  line-height: 1.1;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.parceiros-escudo:hover {
+  background: var(--grafite-2);
+}
+.parceiros-escudo:active {
+  transform: scale(0.98);
+}
+.parceiros-escudo img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex: none;
+}
 .parceiros-lista {
   display: grid;
   gap: clamp(16px, 2.4vw, 32px);
 }
 .parceiro {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  min-height: clamp(420px, 44vw, 620px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 4.4vw, 64px);
   border-radius: 32px;
-  overflow: hidden;
-  isolation: isolate;
+  scroll-margin-top: 96px;
 }
-.parceiro-campo {
-  position: relative;
-  overflow: hidden;
+.parceiro > * {
+  min-width: 0;
 }
-.parceiro-texto {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(32px, 5vw, 72px);
+.parceiro-logo {
+  width: auto;
+  height: clamp(72px, 7vw, 104px);
+  margin-bottom: 20px;
 }
 .parceiro-tipo {
   font-weight: 700;
 }
 .parceiro-nome {
-  margin-top: 8px;
-  font-size: clamp(3.4rem, 7.6vw, 7rem);
+  margin-top: 6px;
+  font-size: clamp(3rem, 6.4vw, 6rem);
   font-weight: 900;
   line-height: 0.86;
 }
 .parceiro-chamada {
-  margin-top: 16px;
-  font-size: clamp(1.25rem, 1.6vw, 1.625rem);
+  margin-top: 14px;
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
   font-weight: 750;
   font-stretch: 85%;
+  line-height: 1.2;
 }
 .parceiro-sobre {
-  margin-top: 16px;
-  max-width: 40em;
+  margin-top: 14px;
+  max-width: 38em;
 }
 .parceiro-fatos {
   list-style: none;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1652,84 +1685,113 @@ video {
 .parceiro-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  align-items: center;
+  gap: 12px 24px;
   margin-top: 28px;
   font-weight: 650;
 }
+.parceiro-insta {
+  min-height: 50px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
 .parceiro-artes {
-  grid-column: 1 / -1;
   list-style: none;
   margin: 0;
-  padding: 0 clamp(32px, 5vw, 72px) clamp(32px, 5vw, 72px);
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
   align-items: start;
+}
+.parceiro-artes li:nth-child(2) {
+  margin-top: clamp(24px, 3vw, 48px);
 }
 .parceiro-artes img {
   width: 100%;
   height: auto;
   border-radius: 12px;
+  transition: transform 300ms var(--ease);
+}
+.parceiro-artes li:hover img {
+  transform: scale(1.03);
+}
+.parceiro-vazio {
+  display: grid;
+  place-items: center;
+  min-height: clamp(280px, 30vw, 440px);
+  border-radius: 24px;
+}
+.parceiro-vazio img {
+  width: 62%;
+  max-width: 340px;
+  height: auto;
 }
 
-/* Barcelapa: listras pretas e brancas da camisa + dourado */
+/* Barcelapa: branco, preto e dourado da coroa */
 .parceiro--barcelapa {
   background: var(--branco);
   color: var(--preto);
 }
-.parceiro--barcelapa .parceiro-campo {
-  background: repeating-linear-gradient(90deg, #000 0 14%, #fff 14% 28%);
-}
-.parceiro--barcelapa .parceiro-campo::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 18%;
-  background: #d9a441;
-}
 .parceiro--barcelapa .parceiro-fatos li {
-  background: #000;
-  color: #fff;
+  background: var(--preto);
+  color: var(--branco);
+}
+.parceiro--barcelapa .parceiro-insta {
+  background: var(--preto);
+  color: var(--branco);
+}
+.parceiro--barcelapa .parceiro-insta:hover {
+  background: #c8952f;
+  color: var(--preto);
 }
 .parceiro--barcelapa .link {
-  text-decoration-color: #d9a441;
+  text-decoration-color: #c8952f;
 }
 .parceiro--barcelapa .link:hover {
   color: #8a5f12;
+}
+
+/* CAAB: vermelho e preto do lobo */
+.parceiro--caab {
+  background: #e11b1b;
+  color: var(--preto);
+}
+.parceiro--caab .parceiro-fatos li,
+.parceiro--caab .parceiro-insta {
+  background: var(--preto);
+  color: var(--branco);
+}
+.parceiro--caab .parceiro-insta:hover {
+  background: var(--branco);
+  color: var(--preto);
+}
+.parceiro--caab .parceiro-vazio {
+  background: var(--preto);
+}
+
+/* Inferno Vermelho: grená */
+.parceiro--inferno {
+  background: #5e0b17;
+  color: var(--branco);
+}
+.parceiro--inferno .parceiro-fatos li {
+  background: #3f0710;
+  color: var(--branco);
+}
+.parceiro--inferno .parceiro-insta {
+  background: var(--branco);
+  color: #5e0b17;
+}
+.parceiro--inferno .parceiro-insta:hover {
+  background: #ff3b3b;
+  color: var(--branco);
 }
 
 /* GG Cup: preto e dourado */
 .parceiro--ggcup {
   background: #0d0b07;
   color: #f6e7c4;
-}
-.parceiro--ggcup .parceiro-campo {
-  background: #c89a3c;
-}
-.parceiro--ggcup .parceiro-campo::before {
-  content: "GG";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -54%);
-  font-size: clamp(9rem, 22vw, 20rem);
-  font-weight: 900;
-  font-stretch: 62%;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: #0d0b07;
-}
-.parceiro--ggcup .parceiro-campo::after {
-  content: "Cup 2026";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 9%;
-  text-align: center;
-  font-size: clamp(1.5rem, 3vw, 2.75rem);
-  font-weight: 900;
-  font-stretch: 62%;
-  color: #0d0b07;
 }
 .parceiro--ggcup .parceiro-nome {
   color: #e8b552;
@@ -1738,15 +1800,14 @@ video {
   background: #2a2214;
   color: #f6e7c4;
 }
-.parceiro--ggcup .link {
-  text-decoration-color: #e8b552;
+.parceiro--ggcup .parceiro-insta {
+  background: #e8b552;
+  color: #0d0b07;
 }
-.parceiro--ggcup .link:hover {
-  color: #e8b552;
+.parceiro--ggcup .parceiro-insta:hover {
+  background: #f6e7c4;
 }
-.parceiro--ggcup .parceiro-texto {
-  order: -1;
-}
+
 .parceiros-chamada {
   display: flex;
   flex-wrap: wrap;
@@ -1758,17 +1819,36 @@ video {
 .parceiros-chamada .apoio {
   margin-top: 0;
 }
-@media (max-width: 900px) {
-  .parceiro {
-    grid-template-columns: 1fr;
-  }
-  .parceiro-campo {
-    min-height: 220px;
-  }
-  .parceiro--ggcup .parceiro-texto {
-    order: 0;
-  }
-  .parceiro-artes {
+@media (max-width: 1000px) {
+  .parceiros-escudos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .parceiro {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
+@media (max-width: 560px) {
+  .parceiros-escudo {
+    min-height: 72px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 1rem;
+  }
+  .parceiros-escudo img {
+    width: 44px;
+    height: 44px;
+  }
+  .parceiro-artes {
+    grid-template-columns: repeat(3, 72%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .parceiro-artes li {
+    scroll-snap-align: start;
+  }
+  .parceiro-artes li:nth-child(2) {
+    margin-top: 0;
+  }
+}
+

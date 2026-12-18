@@ -18,7 +18,7 @@ Objetivo único do site: levar o visitante a abrir uma **Conversa de Pedido** no
 | **Resultado** | Arte com o placar final. |
 | **Destaque da Partida** | Arte do melhor jogador/lance do jogo. |
 | **Formato** | Feed: **1080 × 1350** (4:5). Story: **1080 × 1920** (9:16). Vídeos: **1080 × 1920**. |
-| **Parceiro** | Clube ou campeonato atendido pela CT com destaque no site: **Barcelapa FC** (campeão da 3ª Divisão de Osasco) e **GG Cup 2026** (3ª edição, parceria oficial de design). |
+| **Cliente principal** | Destaque na seção "Quem joga com a CT.": **Barcelapa FC** (Osasco), **CAAB FC** (Clube Atlético Alante Butantã), **Inferno Vermelho** (futebol e futsal da Cásper Líbero) e **GG Cup 2026** (campeonato, parceria oficial de design). |
 | **Modalidade** | Campo, futsal, society ou várzea. |
 | **Briefing** | Dados que o cliente informa antes do WhatsApp abrir: nome, time, modalidade, data/prazo, observações. **Nunca é armazenado.** |
 | **Conversa de Pedido** | Mensagem pré-preenchida aberta via `wa.me` com o produto escolhido + briefing. É o único "checkout". |
